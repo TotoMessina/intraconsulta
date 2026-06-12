@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNLaM - Intraconsulta | Autogestión de Alumnos</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Main Container -->
+  <div id="app" class="guest-mode">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top-bar">
+        <div class="header-left">
+          <!-- Logo UNLaM -->
+          <div class="logo-container">
+            <svg class="unlam-logo" viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#0b5e3f" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="2" />
+              <!-- Columns / Portal Representation -->
+              <path d="M35 70 L35 45 L40 40 L45 45 L45 70 Z" fill="#ffffff" />
+              <path d="M47 70 L47 45 L52 40 L57 45 L57 70 Z" fill="#ffffff" />
+              <path d="M59 70 L59 45 L64 40 L69 45 L69 70 Z" fill="#ffffff" />
+              <rect x="30" y="70" width="42" height="4" rx="1" fill="#d4af37" />
+              <path d="M32 40 Q50 22 68 40" fill="none" stroke="#d4af37" stroke-width="3" />
+              <!-- Book representation in center -->
+              <path d="M43 55 Q50 51 57 55 M43 60 Q50 56 57 60" fill="none" stroke="#ffffff" stroke-width="1.5" />
+              <!-- Stars/Olive details -->
+              <circle cx="50" cy="27" r="2" fill="#ffffff" />
+              <circle cx="43" cy="29" r="1.5" fill="#ffffff" />
+              <circle cx="57" cy="29" r="1.5" fill="#ffffff" />
+            </svg>
+            <div class="logo-text">
+              <span class="logo-title">UNLaM</span>
+              <span class="logo-subtitle">Intraconsulta</span>
+            </div>
+          </div>
+          
+          <!-- Navigation (Guest) -->
+          <nav class="nav-links guest-only">
+            <a href="#" class="nav-item active" id="nav-guest-inicio">Inicio</a>
+            <a href="#" class="nav-item" id="nav-guest-calendario">Calendario Académico</a>
+            <a href="#" class="nav-item" id="nav-guest-aulas">Aulas</a>
+            <a href="#" class="nav-item" id="nav-guest-ayuda">Ayuda</a>
+          </nav>
+
+          <!-- Navigation (Student) -->
+          <nav class="nav-links student-only">
+            <a href="#" class="nav-item active" id="nav-student-inicio">Inicio</a>
+            <a href="#" class="nav-item" id="nav-student-calendario">Calendario Académico</a>
+            <a href="#" class="nav-item" id="nav-student-aulas">Aulas</a>
+            <a href="#" class="nav-item" id="nav-student-office">Portal Office 365</a>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <!-- Register Button (Guest) -->
+          <button class="btn btn-outline guest-only" id="btn-header-register">Registrarse</button>
+          
+          <!-- Profile Dropdown (Student) -->
+          <div class="profile-dropdown student-only" id="profile-menu-trigger">
+            <div class="profile-avatar">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <span class="profile-name">MESSINA LUCAS TADEO</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            
+            <!-- Dropdown Menu -->
+            <div class="dropdown-menu" id="profile-dropdown-content">
+              <a href="#" class="dropdown-item">Mi Perfil</a>
+              <a href="#" class="dropdown-item">Configuración</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item text-danger" id="btn-dropdown-logout">Cerrar Sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- SUB NAV (Student Only) -->
+      <div class="header-bottom-bar student-only">
+        <nav class="sub-nav">
+          <a href="#" class="sub-nav-item active" id="subnav-principal">Principal</a>
+          <div class="sub-nav-dropdown">
+            <button class="sub-nav-item-btn" id="subnav-matricula-trigger">
+              Mi Matrícula
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="sub-dropdown-menu">
+              <a href="#" class="sub-dropdown-item" id="btn-submenu-historia">Historia Académica</a>
+              <a href="#" class="sub-dropdown-item">Materias Correlativas</a>
+              <a href="#" class="sub-dropdown-item">Plan de Estudios</a>
+            </div>
+          </div>
+          <div class="sub-nav-dropdown">
+            <button class="sub-nav-item-btn">
+              Inscripciones
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+          <div class="sub-nav-dropdown">
+            <button class="sub-nav-item-btn">
+              Trámites Online
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+          <div class="sub-nav-dropdown">
+            <button class="sub-nav-item-btn">
+              Otras Operaciones
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+          <a href="#" class="sub-nav-item">Cuenta Office 365</a>
+          <div class="sub-nav-dropdown">
+            <button class="sub-nav-item-btn">
+              Cuotas
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+          <button class="btn btn-teal btn-sm" id="btn-download-app">Descargar App</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- VIEWS WRAPPER -->
+    <main class="views-wrapper">
+      
+      <!-- 1. LOGIN VIEW -->
+      <section id="view-login" class="view-section active">
+        <div class="login-container-grid">
+          
+          <!-- Left Panel: Login Form -->
+          <div class="login-card-form">
+            <div class="login-form-header">
+              <h2>Ingresar al sistema</h2>
+              <p>Ingresa tu número de DNI y contraseña</p>
+            </div>
+            
+            <form id="form-login" class="login-form">
+              <div class="form-group">
+                <label for="input-dni">Número de Documento</label>
+                <div class="input-wrapper">
+                  <input type="text" id="input-dni" placeholder="Ej: 44552900" value="44552900" required>
+                  <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                  </svg>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="input-password">Contraseña</label>
+                <div class="input-wrapper">
+                  <input type="password" id="input-password" placeholder="Ingresa tu contraseña" value="password123" required>
+                  <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="btn-login-submit">Ingresar</button>
+                <a href="#" class="link-forgot-pass">¿Olvidaste tu contraseña?</a>
+              </div>
+            </form>
+            
+            <div class="info-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+              </div>
+              <p>Si sos ingresante, <strong>debés registrarte</strong></p>
+            </div>
+            
+            <button class="btn btn-secondary btn-block" id="btn-login-register">Registrarse</button>
+            
+            <!-- Institutional Autoevaluación Banner -->
+            <div class="institutional-badge">
+              <div class="badge-content">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" class="badge-svg">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+                <div>
+                  <span class="badge-title">AUTO EVALUACIÓN</span>
+                  <span class="badge-subtitle">INSTITUCIONAL</span>
+                  <span class="badge-brand">UNLaM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Panel: Welcome Info -->
+          <div class="login-welcome-info">
+            <h1 class="welcome-title">Bienvenido a la Intraconsulta</h1>
+            <p class="welcome-subtitle">Sistema de Autogestión de Alumnos</p>
+            
+            <div class="welcome-card-body">
+              <p class="intro-paragraph">Este es el Sistema de Autogestión de Alumnos de la UNLaM, también denominado Intraconsulta. Aquí encontrarás las Operaciones de Autogestión que necesitarás para completar las actividades básicas de tu currícula académica.</p>
+              
+              <div class="notice-highlight">
+                Si es la <strong>PRIMERA vez</strong> que ingresas al Sistema, debés <a href="#" class="highlight-link">REGISTRARTE</a>.
+              </div>
+              
+              <div class="troubleshoot-section">
+                <h3>En caso de que tengas problemas con el acceso al Sistema, ten en cuenta las siguientes posibilidades:</h3>
+                <ul class="troubleshoot-list">
+                  <li>
+                    <span class="bullet">•</span>
+                    <p>Verifica que el documento y clave sean los correctos.</p>
+                  </li>
+                  <li>
+                    <span class="bullet">•</span>
+                    <p>Verifica si tienes el teclado bloqueado en <strong>MAYÚSCULAS</strong>.</p>
+                  </li>
+                  <li>
+                    <span class="bullet">•</span>
+                    <p>Si usas números en tu contraseña también verifica si tienes el teclado numérico bloqueado.</p>
+                  </li>
+                  <li>
+                    <span class="bullet">•</span>
+                    <p>Respeta el uso de mayúsculas y minúsculas que pueda contener tu clave.</p>
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="forgot-notice">
+                En caso de que hayas olvidado tu contraseña utiliza la opción <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a> que se encuentra en el menú a su izquierda.
+              </div>
+              
+              <div class="contact-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" class="contact-icon">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <p>En caso de que persista su problema para acceder, envíe un mail al CAU (Centro de Atención al Usuario) a la casilla <a href="mailto:cau@unlam.edu.ar" class="email-link">cau@unlam.edu.ar</a> adjuntando una foto del frente y dorso de su documento.</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- 2. STUDENT PORTAL (Dashboard & Historia Académica nested pages) -->
+      <section id="view-portal" class="view-section">
+        <div class="portal-grid">
+          
+          <!-- SIDEBAR (Operaciones Principales) -->
+          <aside class="portal-sidebar">
+            <div class="sidebar-header">
+              <span class="sidebar-pretitle">Operaciones</span>
+              <h3>Principales</h3>
+            </div>
+            <nav class="sidebar-nav">
+              <a href="#" class="sidebar-link" id="side-link-cursadas">
+                <span class="link-bullet"></span>
+                Inscripción Cursadas
+              </a>
+              <a href="#" class="sidebar-link" id="side-link-finales">
+                <span class="link-bullet"></span>
+                Inscripción Finales
+              </a>
+              <a href="#" class="sidebar-link" id="side-link-simulacion">
+                <span class="link-bullet"></span>
+                Cambio/Simul. Carrera (Editor)
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Reincorporaciones
+              </a>
+              <a href="#" class="sidebar-link active" id="side-link-historia">
+                <span class="link-bullet"></span>
+                Historia Académica
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Cuenta Office 365
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Régimen de aprobación y cursada
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Términos y Condiciones de la Inscripcion a Materias
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Resolución Formación Continua 030
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Resolución Formación Continua 048
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Resolución Formación Continua 095
+              </a>
+              <a href="#" class="sidebar-link">
+                <span class="link-bullet"></span>
+                Instructivo Certificado Vacunación
+              </a>
+              <div class="sidebar-divider"></div>
+              <a href="#" class="sidebar-link text-danger" id="side-link-logout">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Salir
+              </a>
+            </nav>
+          </aside>
+          
+          <!-- PORTAL CONTENT -->
+          <div class="portal-main-content">
+            
+            <!-- View: Dashboard (Principal) -->
+            <div id="subview-dashboard" class="subview-section active">
+              
+              <!-- User welcome banner -->
+              <div class="welcome-banner-card">
+                <div class="banner-left">
+                  <h2>Bienvenido MESSINA LUCAS TADEO</h2>
+                  <div class="status-indicator">
+                    <span class="status-dot-pulse"></span>
+                    <span class="status-text">Tu estado actual es: <strong>Activo</strong></span>
+                  </div>
+                </div>
+                <div class="banner-right">
+                  <span class="career-label">Ingeniería en Informática</span>
+                </div>
+              </div>
+              
+              <!-- Notices List -->
+              <div class="notices-container">
+                
+                <!-- Notice: Red (OneDrive) -->
+                <div class="notice-card notice-danger">
+                  <div class="notice-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                  <div class="notice-content">
+                    <h4 class="notice-alert-title">ATENCION:</h4>
+                    <p>Debido a cambios en las condiciones de las licencias educativas de Microsoft 365, el almacenamiento disponible en OneDrive para las cuentas institucionales de alumnos (<strong>@alumno.unlam.edu.ar</strong>) se ha reducido a 20 GB. Por este motivo, solicitamos que elimine de su OneDrive la información que exceda ese límite antes del <strong>31/10/2025</strong>, a fin de preservar su cuenta institucional. Puede guardar sus archivos en una cuenta personal o en sus dispositivos. Agradecemos su colaboración para evitar inconvenientes y asegurar una transición ordenada.</p>
+                  </div>
+                </div>
+                
+                <!-- Notice: Yellow (Encuesta) -->
+                <div class="notice-card notice-warning">
+                  <div class="notice-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                  </div>
+                  <div class="notice-content">
+                    <h4 class="notice-alert-title">ATENCION:</h4>
+                    <h3 class="notice-main-heading">DIRECCIÓN DE ALUMNOS - ENCUESTA CARRERA DE GRADO Y PREGRADO</h3>
+                    <p>En el marco de la Certificación de la Norma ISO 9001, agradecemos su colaboración completando esta encuesta con el objetivo de brindar al alumnado una mejora continua.</p>
+                    <a href="#" class="notice-action-btn">Acceder desde <strong>AQUÍ</strong></a>
+                  </div>
+                </div>
+                
+                <!-- Notice: Green (Important info) -->
+                <div class="notice-card notice-success">
+                  <div class="notice-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                  </div>
+                  <div class="notice-content">
+                    <h4 class="notice-alert-title text-success">IMPORTANTE</h4>
+                    <p class="mb-4">Si usted no visualiza en MIEL las asignaturas a las que se encuentra inscrito (consultar en la verificación) enviar un mail a <a href="mailto:alumnos@unlam.edu.ar" class="inline-email">alumnos@unlam.edu.ar</a> indicando DNI, nombre, apellido, asignatura y comprobante de inscripción.</p>
+                    
+                    <div class="notice-footer-info">
+                      <p><strong>En caso de ser alumnos de:</strong></p>
+                      <ul>
+                        <li>Escuela de Formación Continua enviar un mail a <a href="mailto:efcoficial@unlam.edu.ar">efcoficial@unlam.edu.ar</a></li>
+                        <li>Secretaría de Extensión Universitaria enviar un mail a <a href="mailto:apm@unlam.edu.ar">apm@unlam.edu.ar</a></li>
+                        <li>Secretaría de Medios y Comunicación enviar un mail a <a href="mailto:escueladeartesymedios@unlam.edu.ar">escueladeartesymedios@unlam.edu.ar</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+            <!-- View: Historia Académica -->
+            <div id="subview-historia" class="subview-section">
+              
+              <div class="page-title-bar">
+                <h1>Historia Académica</h1>
+              </div>
+              
+              <!-- Action Toolbar -->
+              <div class="toolbar-actions">
+                <button class="btn btn-toolbar" id="btn-descargar-pdf">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Descargar</span>
+                </button>
+                
+                <button class="btn btn-toolbar" id="btn-toggle-filters">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                  </svg>
+                  <span>Mostrar filtros</span>
+                </button>
+              </div>
+              
+              <!-- Sliding Filters Bar -->
+              <div class="filters-panel" id="filters-panel">
+                <div class="filters-grid">
+                  <div class="filter-group">
+                    <label for="filter-search">Buscar Materia</label>
+                    <div class="search-input-wrapper">
+                      <input type="text" id="filter-search" placeholder="Buscar por nombre o código...">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                    </div>
+                  </div>
+                  
+                  <div class="filter-group">
+                    <label for="filter-origen">Origen</label>
+                    <select id="filter-origen">
+                      <option value="todos">Todos</option>
+                      <option value="promocion">Promoción</option>
+                      <option value="equivalencia">Equivalencia</option>
+                      <option value="examen">Examen</option>
+                    </select>
+                  </div>
+                  
+                  <div class="filter-group">
+                    <label for="filter-estado">Estado de Nota</label>
+                    <select id="filter-estado">
+                      <option value="todos">Todas</option>
+                      <option value="aprobadas">Aprobadas (4 a 10)</option>
+                      <option value="equivalencia-sin-nota">Acreditadas/Equivalencia (Sin nota -)</option>
+                    </select>
+                  </div>
+                  
+                  <div class="filter-group filter-actions-cell">
+                    <button class="btn btn-text btn-sm" id="btn-clear-filters">Limpiar filtros</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Accordion Card -->
+              <div class="accordion-card open" id="accordion-carrera">
+                <!-- Accordion Header -->
+                <div class="accordion-header" id="accordion-carrera-header">
+                  <div class="accordion-header-left">
+                    <div class="header-academic-icon">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+                      </svg>
+                    </div>
+                    <h3>INGENIERÍA EN INFORMÁTICA</h3>
+                  </div>
+                  <div class="accordion-header-right">
+                    <span class="subjects-counter" id="subjects-counter">10 materias</span>
+                    <svg class="accordion-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </div>
+                
+                <!-- Accordion Body -->
+                <div class="accordion-body">
+                  <div class="table-container">
+                    <table class="academic-table" id="academic-table">
+                      <thead>
+                        <tr>
+                          <th>Código</th>
+                          <th>Materia</th>
+                          <th>Origen</th>
+                          <th>Acta / Resolución</th>
+                          <th>Fecha</th>
+                          <th>Nota</th>
+                        </tr>
+                      </thead>
+                      <tbody id="academic-table-body">
+                        <!-- Data will be loaded via JS for clean search and dynamic manipulation -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p>© UNLaM 2021 v2.5.0 | Todos los derechos reservados</p>
+      </div>
+    </footer>
+    
+  </div>
+
+  <!-- EDIT MODAL (POPUP) -->
+  <div id="modal-editor" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title-wrapper">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary-light)">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <h2>Editor de Historia Académica</h2>
+        </div>
+        <button class="btn-close-modal" id="btn-close-editor-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Agrega, elimina o edita las materias y calificaciones de la historia académica. Los cambios se aplicarán al panel y serán exportables en el PDF.</p>
+        
+        <div class="modal-table-container">
+          <table class="editor-table">
+            <thead>
+              <tr>
+                <th style="width: 90px;">Código</th>
+                <th>Materia</th>
+                <th style="width: 140px;">Origen</th>
+                <th style="width: 110px;">Acta / Res.</th>
+                <th style="width: 120px;">Fecha</th>
+                <th style="width: 80px;">Nota</th>
+                <th style="width: 50px; text-align: center;"></th>
+              </tr>
+            </thead>
+            <tbody id="editor-table-body">
+              <!-- Dynamically populated rows with inputs -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="modal-add-row-bar">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-editor-add-subject">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Agregar Materia
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" id="btn-editor-reset">Restablecer Original</button>
+        <div class="footer-right-actions">
+          <button class="btn btn-outline btn-sm" id="btn-editor-cancel">Cancelar</button>
+          <button class="btn btn-teal btn-sm" id="btn-editor-save">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
